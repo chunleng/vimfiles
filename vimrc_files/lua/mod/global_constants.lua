@@ -9,7 +9,7 @@ return {
 				base_url = "https://ollama.com",
 				api_key = { env = "OLLAMA_API_KEY" },
 				parameters = {
-					think = { default_value = "medium", options = { false, "low", "medium", "high", "max" } },
+					think = { default_value = "high", options = { false, "low", "medium", "high", "max" } },
 					-- Recommended default for temperature/top_p is 1.0/0.95 for modern models, it's usually what is
 					-- used for benchmark evals
 					temperature = { default_value = 1.0 },
@@ -22,7 +22,7 @@ return {
 				api_key = { env = "OPENROUTER_API_KEY" },
 				parameters = {
 					reasoning = {
-						default_value = { effort = "medium", summary = "auto" },
+						default_value = { effort = "high", summary = "auto" },
 						options = {
 							{ effort = "none" },
 							{ effort = "low", summary = "auto" },
@@ -59,7 +59,7 @@ return {
 		project_agents = vim.empty_dict(),
 		model_type = {
 			standard = { id = "glm-5.3-flash" },
-			thinker = { id = "glm-5.3", parameter_overrides = { think = "high" } },
+			thinker = { id = "glm-5.3", parameter_overrides = { think = "max" } },
 			fast = { id = "glm-5.3-flash" },
 			vision = { id = "glm-5.3-flash" },
 		},
