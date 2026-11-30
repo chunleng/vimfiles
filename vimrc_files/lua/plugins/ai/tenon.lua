@@ -11,14 +11,17 @@ local function setup()
 
 	tenon.setup({
 		connectors = tenon_constant.connectors,
-		agents = vim.tbl_extend("force", {
-			assistant_developer = developer.get_assistant_developer_agent(),
-			developer = developer.get_developer_agent(),
-			prompt_engineer = prompt_engineer.get_prompt_engineer_agent(),
-			code_reviewer = code_reviewer.get_code_reviewer_agent(),
-			technical_writer = technical_writer.get_technical_writer_agent(),
-			researcher = vim.tbl_extend("force", researcher.get_researcher_agent(), { default = true }),
-		}, tenon_constant.project_agents),
+		agent = {
+			definitions = vim.tbl_extend("force", {
+				assistant_developer = developer.get_assistant_developer_agent(),
+				developer = developer.get_developer_agent(),
+				prompt_engineer = prompt_engineer.get_prompt_engineer_agent(),
+				code_reviewer = code_reviewer.get_code_reviewer_agent(),
+				technical_writer = technical_writer.get_technical_writer_agent(),
+				researcher = researcher.get_researcher_agent(),
+			}, tenon_constant.project_agents),
+			default = "researcher",
+		},
 		tools = {
 			fetch_webpage = {
 				model = tenon_constant.model_type.fast,
@@ -52,7 +55,10 @@ local function setup()
 			},
 		},
 		directory = ".vim/tenon",
-		models = tenon_constant.models,
+		model = {
+			definitions = tenon_constant.models,
+			default = { text = tenon_constant.model_type.standard.id },
+		},
 		title = {
 			model = tenon_constant.model_type.fast,
 		},
