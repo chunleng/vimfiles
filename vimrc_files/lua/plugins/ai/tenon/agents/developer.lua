@@ -16,7 +16,11 @@ local function get_developer_base_agent()
 			{ type = "system", name = "AGENTS.md" },
 			{ type = "system", name = "Read First Attitude", condition = "when editing code" },
 			{ type = "system", name = "YAGNI Attitude", condition = "when editing code" },
-			{ type = "system", name = "Code Comment Basics", condition = "when editing code comment" },
+			{
+				type = "system",
+				name = "Code Comment Basics",
+				condition = "when editing code comments (excludes docstring comments)",
+			},
 			{ type = "system", name = "Respect Writing Intent", condition = "when editing comment or docstring" },
 			{ type = "system", name = "Testing Basics", condition = "when editing test code" },
 			{ type = "system", name = "Bug Isolation", condition = "when trying to understand cause of a bug" },
