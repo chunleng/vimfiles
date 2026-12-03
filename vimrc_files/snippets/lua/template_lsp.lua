@@ -247,9 +247,7 @@ table.insert(
 		root_dir = function()
 			vim.fn.getcwd()
 		end,
-		sources = vim.list_extend(require("mod.lsp.none_ls.sources").cargo_checks(rust_config), {
-			-- Activate when necessary
-		}),
+		sources = require("mod.lsp.none_ls.sources").cargo_check(rust_config),
 	})
 ]],
 			{}
