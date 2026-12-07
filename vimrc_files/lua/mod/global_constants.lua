@@ -59,7 +59,7 @@ return {
 		project_agents = vim.empty_dict(),
 		model_type = {
 			standard = { id = "glm-5.3-flash" },
-			thinker = { id = "glm-5.3", parameter_overrides = { think = "max" } },
+			thinker = { id = "glm-5.4", parameter_overrides = { think = "max" } },
 			fast = { id = "glm-5.3-flash" },
 			vision = { id = "glm-5.3-flash" },
 		},
@@ -75,6 +75,9 @@ return {
 			-- https://docs.z.ai/guides/vlm/glm-5.3-flash recommends temperature=1.0 and top_p=0.95 for glm-5.3-flash
 			["glm-5.3-flash"] = { connector = "ollama_cloud", name = "glm-5.3-flash", vision = true },
 			["glm-5.3"] = { connector = "ollama_cloud", name = "glm-5.3" },
+			["glm-5.4"] = { connector = "ollama_cloud", name = "glm-5.4", vision = true },
+			["ergo"] = { connector = "ollama_cloud", name = "ergo" },
+			["minimax-m3"] = { connector = "ollama_cloud", name = "minimax-m3", vision = true },
 			["mistral-large-4"] = { connector = "ollama_cloud", name = "mistral-large-4", vision = true },
 			["minimax-m3.1-flash"] = { connector = "ollama_cloud", name = "minimax-m3.1-flash", vision = true },
 			["hy4"] = { connector = "ollama_cloud", name = "hy4", vision = true },
